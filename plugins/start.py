@@ -11,6 +11,7 @@ from pytz import timezone
 from pyrogram import Client, filters, __version__
 from pyrogram.enums import ParseMode, ChatAction
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery, ReplyKeyboardMarkup, ChatInviteLink, ChatPrivileges
+from button_style import Btn
 from pyrogram.errors.exceptions.bad_request_400 import UserNotParticipant
 from pyrogram.errors import FloodWait, UserIsBlocked, InputUserDeactivated, UserNotParticipant
 from bot import Bot
@@ -54,33 +55,41 @@ async def short_url(client: Client, message: Message, base64_string):
     try:
         telegram_link = f"https://t.me/{client.username}?start=yu3elk{base64_string}7"
 
-        short_link = await get_shortlink(
-            SHORTLINK_URL,
-            SHORTLINK_API,
-            telegram_link
-        )
+        # Build one download link per configured shortener (1 required, 2 optional)
+        shorteners = [(SHORTLINK_URL, SHORTLINK_API)]
+        if SHORTLINK_URL_2 and SHORTLINK_API_2:
+            shorteners.append((SHORTLINK_URL_2, SHORTLINK_API_2))
 
-        encoded = quote(short_link, safe="")
+        download_buttons = []
+        for number, (site, api) in enumerate(shorteners, start=1):
+            try:
+                short_link = await get_shortlink(site, api, telegram_link)
+            except Exception as e:
+                # If one shortener is down, still show the other one
+                print(f"Shortlink {number} ({site}) failed: {e}")
+                continue
 
-        website_link = f"https://harimoviez.vercel.app/?redirect={encoded}"
+            encoded = quote(short_link, safe="")
+            website_link = f"https://harimoviez.vercel.app/?redirect={encoded}"
+            label = "🔺 ᴅᴏᴡɴʟᴏᴀᴅ 🔻" if len(shorteners) == 1 else f"🔺 ᴅᴏᴡɴʟᴏᴀᴅ {number} 🔻"
+            download_buttons.append(Btn(label, url=website_link, style="success"))
+
+        if not download_buttons:
+            raise Exception("All shorteners failed")
+
+        # One tutorial per shortener when a 2nd tutorial is configured, otherwise a single one
+        if len(shorteners) > 1 and TUT_VID_2:
+            tutorial_buttons = [
+                Btn("✨ ᴛᴜᴛᴏʀɪᴀʟ 1 📚", url=TUT_VID, style="primary"),
+                Btn("✨ ᴛᴜᴛᴏʀɪᴀʟ 2 📚", url=TUT_VID_2, style="primary"),
+            ]
+        else:
+            tutorial_buttons = [Btn("✨ ᴛᴜᴛᴏʀɪᴀʟ 📚", url=TUT_VID, style="primary")]
 
         buttons = [
-            [
-                InlineKeyboardButton(
-                    "🔺 ᴅᴏᴡɴʟᴏᴀᴅ 🔻",
-                    url=website_link
-                ),
-                InlineKeyboardButton(
-                    "✨ ᴛᴜᴛᴏʀɪᴀʟ 📚",
-                    url=TUT_VID
-                )
-            ],
-            [
-                InlineKeyboardButton(
-                    "💫 ᴘʀᴇᴍɪᴜᴍ ⭐",
-                    callback_data="premium"
-                )
-            ]
+            download_buttons,  # both download links on one row
+            tutorial_buttons,
+            [Btn("💫 ᴘʀᴇᴍɪᴜᴍ ⭐", callback_data="premium", style="danger")],
         ]
 
         # Send the shortlink photo message correctly (Fixed double reply_photo syntax error)
@@ -113,7 +122,7 @@ async def short_url(client: Client, message: Message, base64_string):
                 else None
             )
             keyboard = InlineKeyboardMarkup(
-                [[InlineKeyboardButton("ɢᴇᴛ ʟɪɴᴋ ᴀɢᴀɪɴ!", url=reload_url)]]
+                [[Btn("ɢᴇᴛ ʟɪɴᴋ ᴀɢᴀɪɴ!", url=reload_url, style="success")]]
             ) if reload_url else None
 
             await notification_msg.edit(
@@ -152,7 +161,7 @@ async def start_command(client: Client, message: Message):
             "<b>⛔️ You are Bᴀɴɴᴇᴅ from using this bot.</b>\n\n"
             "<i>Contact support if you think this is a mistake.</i>",
             reply_markup=InlineKeyboardMarkup(
-                [[InlineKeyboardButton("ɪᴏɪɴ ᴍᴏᴠɪᴇ ᴄʜᴀɴɴᴇʟ ✨", url=f'https://t.me/+2dygCeQ4oGcwY2M9')]]
+                [[Btn("ɪᴏɪɴ ᴍᴏᴠɪᴇ ᴄʜᴀɴɴᴇʟ ✨", url=f'https://t.me/+2dygCeQ4oGcwY2M9')]]
             )
         )
 
@@ -260,7 +269,7 @@ async def start_command(client: Client, message: Message):
                     else None
                 )
                 keyboard = InlineKeyboardMarkup(
-                    [[InlineKeyboardButton("ɢᴇᴛ ғɪʟᴇ ᴀɢᴀɪɴ!", url=reload_url)]]
+                    [[Btn("ɢᴇᴛ ғɪʟᴇ ᴀɢᴀɪɴ!", url=reload_url, style="success")]]
                 ) if reload_url else None
 
                 await notification_msg.edit(
@@ -272,7 +281,7 @@ async def start_command(client: Client, message: Message):
     else:
         reply_markup = InlineKeyboardMarkup(
             [
-                    [InlineKeyboardButton("Contact Support", url=BAN_SUPPORT)],
+                    [Btn("Contact Support", url=BAN_SUPPORT)],
 
     ]
         )
@@ -342,7 +351,7 @@ async def not_joined(client: Client, message: Message):
                                 expire_date=datetime.utcnow() + timedelta(seconds=FSUB_LINK_EXPIRY) if FSUB_LINK_EXPIRY else None)
                             link = invite.invite_link
 
-                    buttons.append([InlineKeyboardButton(text=name, url=link)])
+                    buttons.append([Btn(text=name, url=link)])
                     count += 1
                     await temp.edit(f"<b>{'! ' * count}</b>")
 
@@ -356,9 +365,10 @@ async def not_joined(client: Client, message: Message):
         # Retry Button
         try:
             buttons.append([
-                InlineKeyboardButton(
+                Btn(
                     text='♻️ Tʀʏ Aɢᴀɪɴ',
-                    url=f"https://t.me/{client.username}?start={message.command[1]}"
+                    url=f"https://t.me/{client.username}?start={message.command[1]}",
+                    style="success"
                 )
             ])
         except IndexError:
@@ -534,5 +544,5 @@ async def total_verify_count_cmd(client, message: Message):
 
 @Bot.on_message(filters.command('commands') & filters.private & admin)
 async def bcmd(bot: Bot, message: Message):        
-    reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton("• ᴄʟᴏsᴇ •", callback_data = "close")]])
+    reply_markup = InlineKeyboardMarkup([[Btn("• ᴄʟᴏsᴇ •", callback_data = "close")]])
     await message.reply(text=CMD_TXT, reply_markup = reply_markup, quote= True)
