@@ -1,15 +1,3 @@
-# Don't Remove Credit @CodeFlix_Bots, @rohit_1888
-# Ask Doubt on telegram @CodeflixSupport
-#
-# Copyright (C) 2025 by Codeflix-Bots@Github, < https://github.com/Codeflix-Bots >.
-#
-# This file is part of < https://github.com/Codeflix-Bots/FileStore > project,
-# and is released under the MIT License.
-# Please see < https://github.com/Codeflix-Bots/FileStore/blob/master/LICENSE >
-#
-# All rights reserved.
-#
-
 import asyncio
 import os
 import random
@@ -19,6 +7,7 @@ from datetime import datetime, timedelta
 from pyrogram import Client, filters, __version__
 from pyrogram.enums import ParseMode, ChatAction
 from pyrogram.types import Message, InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery, ReplyKeyboardMarkup, ChatInviteLink, ChatPrivileges
+from button_style import Btn
 from pyrogram.errors.exceptions.bad_request_400 import UserNotParticipant
 from pyrogram.errors import FloodWait, UserIsBlocked, InputUserDeactivated, UserNotParticipant
 from bot import Bot
@@ -35,7 +24,7 @@ async def add_banuser(client: Client, message: Message):
     banuser_ids = await db.get_ban_users()
     banusers = message.text.split()[1:]
 
-    reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton("❌ Cʟᴏsᴇ", callback_data="close")]])
+    reply_markup = InlineKeyboardMarkup([[Btn("❌ Cʟᴏsᴇ", callback_data="close")]])
 
     if not banusers:
         return await pro.edit(
@@ -79,7 +68,7 @@ async def delete_banuser(client: Client, message: Message):
     banuser_ids = await db.get_ban_users()
     banusers = message.text.split()[1:]
 
-    reply_markup = InlineKeyboardMarkup([[InlineKeyboardButton("❌ Cʟᴏsᴇ", callback_data="close")]])
+    reply_markup = InlineKeyboardMarkup([[Btn("❌ Cʟᴏsᴇ", callback_data="close")]])
 
     if not banusers:
         return await pro.edit(
@@ -120,7 +109,7 @@ async def get_banuser_list(client: Client, message: Message):
     banuser_ids = await db.get_ban_users()
 
     if not banuser_ids:
-        return await pro.edit("<b>✅ NO ᴜsᴇʀs ɪɴ ᴛʜᴇ ʙᴀɴ Lɪsᴛ.</b>", reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("❌ Cʟᴏsᴇ", callback_data="close")]]))
+        return await pro.edit("<b>✅ NO ᴜsᴇʀs ɪɴ ᴛʜᴇ ʙᴀɴ Lɪsᴛ.</b>", reply_markup=InlineKeyboardMarkup([[Btn("❌ Cʟᴏsᴇ", callback_data="close")]]))
 
     result = "<b>🚫 Bᴀɴɴᴇᴅ Usᴇʀs:</b>\n\n"
     for uid in banuser_ids:
@@ -132,4 +121,4 @@ async def get_banuser_list(client: Client, message: Message):
         except:
             result += f"• <code>{uid}</code> — <i>Could not fetch name</i>\n"
 
-    await pro.edit(result, disable_web_page_preview=True, reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("❌ Cʟᴏsᴇ", callback_data="close")]]))
+    await pro.edit(result, disable_web_page_preview=True, reply_markup=InlineKeyboardMarkup([[Btn("❌ Cʟᴏsᴇ", callback_data="close")]]))
