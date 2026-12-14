@@ -36,7 +36,12 @@ LOG_CHANNEL = int(os.environ.get("LOG_CHANNEL", "-1003772799863"))
 #--------------------------------------------
 SHORTLINK_URL = os.environ.get("SHORTLINK_URL", "linkshortify.com")
 SHORTLINK_API = os.environ.get("SHORTLINK_API", "7ec0f6c62f20266998ba5a7ae16a1e1095cad590")
+# Second shortener (optional) - shown as "Download 2". Leave empty to show only one link.
+SHORTLINK_URL_2 = os.environ.get("SHORTLINK_URL_2", "")
+SHORTLINK_API_2 = os.environ.get("SHORTLINK_API_2", "")
 TUT_VID = os.environ.get("TUT_VID","https://t.me/HK_How_To_Open/2")
+# Tutorial for the 2nd shortener (optional) - shown as "Tutorial 2" next to "Tutorial 1"
+TUT_VID_2 = os.environ.get("TUT_VID_2", "")
 SHORT_MSG = "<b>⌯ ʜᴇʀᴇ ɪꜱ ʏᴏᴜʀ ᴅᴏᴡɴʟᴏᴀᴅ ʟɪɴᴋ, ᴍᴜꜱᴛ ᴡᴀᴛᴄʜ ᴛᴜᴛᴏʀɪᴀʟ ʙᴇғᴏʀᴇ ᴄʟɪᴄᴋɪɴɢ ᴏɴ ᴅᴏᴡɴʟᴏᴀᴅ......\n\n<blockquote>ʟɪɴᴋ ᴍᴀʏ ʜᴀᴠᴇ ʙᴇᴇɴ ᴄʜᴀɴɢᴇᴅ ʙᴇғᴏʀᴇ ᴏᴘᴇɴɪɴɢ ᴘʟᴇᴀꜱᴇ ᴄʜᴇᴄᴋ ʜᴏᴡ ᴛᴏ ᴏᴘᴇɴ ᴏɴᴄᴇ.</blockquote></b>"
 
 SHORTENER_PIC = os.environ.get("SHORTENER_PIC", "https://iili.io/nXAsE1s.jpg")
