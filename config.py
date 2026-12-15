@@ -24,7 +24,11 @@ DB_URI = os.environ.get("DATABASE_URL", "mongodb+srv://anikush8310:4wTqyEhgZh96x
 DB_NAME = os.environ.get("DATABASE_NAME", "Cluooo")
 #--------------------------------------------
 FSUB_LINK_EXPIRY = int(os.getenv("FSUB_LINK_EXPIRY", "0"))  # 0 means no expiry
-BAN_SUPPORT = os.environ.get("BAN_SUPPORT", "https://t.me/Harikushal")
+BAN_SUPPORT = os.environ.get("BAN_SUPPORT", "https://t.me/harikushal")
+# Buttons on the simple /start screen (leave a link empty to hide that button)
+UPDATE_CHANNEL_URL = os.environ.get("UPDATE_CHANNEL_URL", "https://t.me/hari_Moviez")
+MAIN_CHANNEL_URL = os.environ.get("MAIN_CHANNEL_URL", "https://t.me/+bZDvnadUwQJkMmM1")
+REQUEST_GROUP_URL = os.environ.get("REQUEST_GROUP_URL", "https://t.me/+961ucnUzuVxjMzE1")
 TG_BOT_WORKERS = int(os.environ.get("TG_BOT_WORKERS", "200"))
 #--------------------------------------------
 START_PIC = os.environ.get("START_PIC", "https://iili.io/nXAwZ11.jpg")
