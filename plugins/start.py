@@ -268,12 +268,20 @@ async def start_command(client: Client, message: Message):
             except Exception as e:
                 print(f"Error updating notification with 'Get File Again' button: {e}")
     else:
-        reply_markup = InlineKeyboardMarkup(
-            [
-                    [Btn("Contact Support", url=BAN_SUPPORT)],
-
-    ]
-        )
+        # Simple /start screen:  Update Channel / Main Channel | Request Group / Contact Support
+        # (a button is skipped automatically if its link is empty in config.py)
+        start_buttons = []
+        if UPDATE_CHANNEL_URL:
+            start_buttons.append([Btn("📢 Update Channel", url=UPDATE_CHANNEL_URL, style="primary")])
+        row = []
+        if MAIN_CHANNEL_URL:
+            row.append(Btn("🎬 Main Channel", url=MAIN_CHANNEL_URL, style="success"))
+        if REQUEST_GROUP_URL:
+            row.append(Btn("👥 Request Group", url=REQUEST_GROUP_URL, style="success"))
+        if row:
+            start_buttons.append(row)
+        start_buttons.append([Btn("Contact Support", url=BAN_SUPPORT, style="primary")])
+        reply_markup = InlineKeyboardMarkup(start_buttons)
         await message.reply_photo(
             photo=START_PIC,
             caption=START_MSG.format(
