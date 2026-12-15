@@ -1,5 +1,6 @@
 #https://codeload.github.com/KurimuzonAkuma/pyrogram/zip/refs/heads/dev
-pyrofork==2.3.61
+#pyrofork==2.3.61
+pyrogrammod==2.4.1  # needed for coloured buttons
 #pyrogram
 TgCrypto
 pyromod==1.5
