@@ -55,42 +55,31 @@ async def short_url(client: Client, message: Message, base64_string):
     try:
         telegram_link = f"https://t.me/{client.username}?start=yu3elk{base64_string}7"
 
-        # Build one download link per configured shortener (1 required, 2 optional)
-        shorteners = [(SHORTLINK_URL, SHORTLINK_API)]
+        # One row per shortener: [ShortenerName | Tutorial]   (2nd shortener is optional)
+        shorteners = [(SHORTLINK_NAME, SHORTLINK_URL, SHORTLINK_API, TUT_VID)]
         if SHORTLINK_URL_2 and SHORTLINK_API_2:
-            shorteners.append((SHORTLINK_URL_2, SHORTLINK_API_2))
+            shorteners.append((SHORTLINK_NAME_2, SHORTLINK_URL_2, SHORTLINK_API_2, TUT_VID_2 or TUT_VID))
 
-        download_buttons = []
-        for number, (site, api) in enumerate(shorteners, start=1):
+        buttons = []
+        for name, site, api, tutorial in shorteners:
             try:
                 short_link = await get_shortlink(site, api, telegram_link)
             except Exception as e:
                 # If one shortener is down, still show the other one
-                print(f"Shortlink {number} ({site}) failed: {e}")
+                print(f"Shortlink {name} ({site}) failed: {e}")
                 continue
 
             encoded = quote(short_link, safe="")
             website_link = f"https://harimoviez.vercel.app/?redirect={encoded}"
-            label = "🔺 ᴅᴏᴡɴʟᴏᴀᴅ 🔻" if len(shorteners) == 1 else f"🔺 ᴅᴏᴡɴʟᴏᴀᴅ {number} 🔻"
-            download_buttons.append(Btn(label, url=website_link, style="success"))
+            buttons.append([
+                Btn(f"🔺 {name} 🔻", url=website_link, style="success"),
+                Btn("✨ ᴛᴜᴛᴏʀɪᴀʟ 📚", url=tutorial, style="primary"),
+            ])
 
-        if not download_buttons:
+        if not buttons:
             raise Exception("All shorteners failed")
 
-        # One tutorial per shortener when a 2nd tutorial is configured, otherwise a single one
-        if len(shorteners) > 1 and TUT_VID_2:
-            tutorial_buttons = [
-                Btn("✨ ᴛᴜᴛᴏʀɪᴀʟ 1 📚", url=TUT_VID, style="primary"),
-                Btn("✨ ᴛᴜᴛᴏʀɪᴀʟ 2 📚", url=TUT_VID_2, style="primary"),
-            ]
-        else:
-            tutorial_buttons = [Btn("✨ ᴛᴜᴛᴏʀɪᴀʟ 📚", url=TUT_VID, style="primary")]
-
-        buttons = [
-            download_buttons,  # both download links on one row
-            tutorial_buttons,
-            [Btn("💫 ᴘʀᴇᴍɪᴜᴍ ⭐", callback_data="premium", style="danger")],
-        ]
+        buttons.append([Btn("💫 ᴘʀᴇᴍɪᴜᴍ ⭐", callback_data="premium", style="danger")])
 
         # Send the shortlink photo message correctly (Fixed double reply_photo syntax error)
         snt_msg = await message.reply_photo(
