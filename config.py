@@ -33,13 +33,18 @@ FORCE_PIC = os.environ.get("FORCE_PIC", "https://iili.io/nXA8TgI.jpg")
 # Add or update this line:
 LOG_CHANNEL = int(os.environ.get("LOG_CHANNEL", "-1003772799863")) 
 
-#--------------------------------------------
+
 SHORTLINK_URL = os.environ.get("SHORTLINK_URL", "linkshortify.com")
 SHORTLINK_API = os.environ.get("SHORTLINK_API", "7ec0f6c62f20266998ba5a7ae16a1e1095cad590")
 # Second shortener (optional) - shown as "Download 2". Leave empty to show only one link.
+# Names shown on the buttons
+SHORTLINK_NAME = os.environ.get("SHORTLINK_NAME", "Linkshortify")
+SHORTLINK_NAME_2 = os.environ.get("SHORTLINK_NAME_2", "Arolinks")
 SHORTLINK_URL_2 = os.environ.get("SHORTLINK_URL_2", "arolinks.com")
 SHORTLINK_API_2 = os.environ.get("SHORTLINK_API_2", "45b6928d65d1c1dfc2d52d052d879b9b02dd7fe3")
 TUT_VID = os.environ.get("TUT_VID","https://t.me/HK_How_To_Open/2")
+# Tutorial for the 2nd shortener (optional) - shown as "Tutorial 2" next to "Tutorial 1"
+#--------------------------------------------
 # Tutorial for the 2nd shortener (optional) - shown as "Tutorial 2" next to "Tutorial 1"
 TUT_VID_2 = os.environ.get("TUT_VID_2", "https://t.me/Brand_moviess/6")
 SHORT_MSG = "<b>⌯ ʜᴇʀᴇ ɪꜱ ʏᴏᴜʀ ᴅᴏᴡɴʟᴏᴀᴅ ʟɪɴᴋ, ᴍᴜꜱᴛ ᴡᴀᴛᴄʜ ᴛᴜᴛᴏʀɪᴀʟ ʙᴇғᴏʀᴇ ᴄʟɪᴄᴋɪɴɢ ᴏɴ ᴅᴏᴡɴʟᴏᴀᴅ......\n\n<blockquote>ʟɪɴᴋ ᴍᴀʏ ʜᴀᴠᴇ ʙᴇᴇɴ ᴄʜᴀɴɢᴇᴅ ʙᴇғᴏʀᴇ ᴏᴘᴇɴɪɴɢ ᴘʟᴇᴀꜱᴇ ᴄʜᴇᴄᴋ ʜᴏᴡ ᴛᴏ ᴏᴘᴇɴ ᴏɴᴄᴇ.</blockquote></b>"
