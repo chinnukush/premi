@@ -42,8 +42,8 @@ SHORTLINK_URL = os.environ.get("SHORTLINK_URL", "linkshortify.com")
 SHORTLINK_API = os.environ.get("SHORTLINK_API", "7ec0f6c62f20266998ba5a7ae16a1e1095cad590")
 # Second shortener (optional) - shown as "Download 2". Leave empty to show only one link.
 # Names shown on the buttons
-SHORTLINK_NAME = os.environ.get("SHORTLINK_NAME", "Linkshortify")
-SHORTLINK_NAME_2 = os.environ.get("SHORTLINK_NAME_2", "Arolinks")
+SHORTLINK_NAME = os.environ.get("SHORTLINK_NAME", "ʟɪɴᴋꜱʜʀᴏᴛɪғʏ")
+SHORTLINK_NAME_2 = os.environ.get("SHORTLINK_NAME_2", "ᴀʀᴏʟɪɴᴋꜱ")
 SHORTLINK_URL_2 = os.environ.get("SHORTLINK_URL_2", "arolinks.com")
 SHORTLINK_API_2 = os.environ.get("SHORTLINK_API_2", "45b6928d65d1c1dfc2d52d052d879b9b02dd7fe3")
 TUT_VID = os.environ.get("TUT_VID","https://t.me/HK_How_To_Open/2")
