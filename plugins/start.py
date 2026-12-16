@@ -79,7 +79,7 @@ async def short_url(client: Client, message: Message, base64_string):
         if not buttons:
             raise Exception("All shorteners failed")
 
-        buttons.append([Btn("💫 ᴘʀᴇᴍɪᴜᴍ ⭐", callback_data="premium", style="danger")])
+        buttons.append([Btn("💫 ᴘʀᴇᴍɪᴜᴍ ⭐", url=f'http://telegram.dog/HK_Filter_Bot?start', style="danger")])
 
         # Send the shortlink photo message correctly (Fixed double reply_photo syntax error)
         snt_msg = await message.reply_photo(
